@@ -24,9 +24,9 @@ jobs:
 
       - name: Deploy Edge Functions
         run: |
-          supabase functions deploy ingest-email --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
-          supabase functions deploy sync-gmail --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
-          supabase functions deploy execute-approved-action --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
+          supabase functions deploy ingest-email --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
+          supabase functions deploy sync-gmail --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
+          supabase functions deploy execute-approved-action --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
 
       - name: Push Database Migrations (if DB password secret is set)
         if: ${{ env.SUPABASE_DB_PASSWORD != '' }}
