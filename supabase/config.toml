@@ -1,0 +1,25 @@
+project_id = "inboxcopilot"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[functions.ingest-email]
+verify_jwt = false
+
+[functions.execute-approved-action]
+verify_jwt = false
+
+[functions.sync-gmail]
+verify_jwt = false
