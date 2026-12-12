@@ -104,3 +104,10 @@ create policy "Authenticated users can read action logs"
   for select
   to authenticated
   using (true);
+
+-- 7. Explicit Table & Schema Privileges
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update on table public.emails to authenticated;
+grant select on table public.action_logs to authenticated;
+grant all on table public.emails to service_role;
+grant all on table public.action_logs to service_role;
